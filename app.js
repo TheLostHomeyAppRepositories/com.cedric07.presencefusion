@@ -12,6 +12,7 @@ const {
   getOwnerApiKey,
   setOwnerApiKey,
   isForced,
+  flushRuntime,
 } = require('./lib/configStore');
 const {
   listLinkableCapabilities,
@@ -36,6 +37,7 @@ module.exports = class PresenceFusionApp extends Homey.App {
 
   async onUninit() {
     if (this.engine) await this.engine.stop();
+    await flushRuntime(this.homey).catch((err) => this.error('flush runtime failed', err));
   }
 
   getApi() {
