@@ -160,6 +160,7 @@
     "at": "à",
     "source_home": "Détecté",
     "source_away": "Non détecté",
+    "source_unavailable": "Hors ligne",
     "forced_home": "Forcé · présent",
     "forced_away": "Forcé · absent",
     "force_home": "Présent",
