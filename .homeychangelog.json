@@ -1,4 +1,8 @@
 {
+  "1.1.9": {
+    "en": "More reliable fusion: offline or deleted sources no longer hold a stale state, quorum stays reachable after unlinking a source, and verifying the API key never changes anyone's presence.",
+    "fr": "Fusion plus fiable : une source hors ligne ou supprimée ne garde plus un état périmé, le quorum reste atteignable après suppression d’une source, et la vérification de la clé API ne modifie plus la présence de personne."
+  },
   "1.1.8": {
     "en": "Stop HomeyAPI deprecation noise (driverUri / zoneName) when searching devices to link.",
     "fr": "Supprime le bruit HomeyAPI deprecated (driverUri / zoneName) à la recherche de devices à lier."
