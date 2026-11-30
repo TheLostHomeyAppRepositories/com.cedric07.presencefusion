@@ -1,6 +1,4 @@
 # Keep Homey deploy package lean
-docs/
-.cursor/
 README.md
 .eslintrc.json
 .gitignore
@@ -9,3 +7,6 @@ README.md
 **/.DS_Store
 Thumbs.db
 package-lock.json
+CLAUDE.md
+CLAUDE.local.md
+.claude/

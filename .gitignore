@@ -1,7 +1,7 @@
 /env.json
 /node_modules/
 /.homeybuild/
-/.cursor/
 
-# Product docs (local only — not pushed)
-/docs/
+/CLAUDE.md
+/CLAUDE.local.md
+/.claude/settings.local.json
