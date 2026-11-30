@@ -1,8 +1,14 @@
 {
   "name": "com.cedric07.presencefusion",
-  "version": "1.0.0",
+  "version": "1.1.8",
   "main": "app.js",
-  "scripts": {},
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "lint": "eslint app.js api.js lib widgets/presence_overview/api.js test",
+    "test": "node --test test/*.test.js"
+  },
   "devDependencies": {
     "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
     "eslint": "^8.57.1",

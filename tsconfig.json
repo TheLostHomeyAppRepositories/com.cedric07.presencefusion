@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "commonjs"
+  },
+  "include": ["*.js", "lib/**/*.js", "widgets/**/api.js", "test/**/*.js"]
+}

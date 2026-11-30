@@ -10,3 +10,5 @@ package-lock.json
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+tsconfig.json
+test/

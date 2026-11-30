@@ -3,6 +3,7 @@
 const Homey = require('homey');
 const { HomeyAPI } = require('homey-api');
 const PresenceEngine = require('./lib/presenceEngine');
+const { DEFAULTS } = require('./lib/fusion');
 const {
   getConfig,
   updateUserConfig,
@@ -11,6 +12,7 @@ const {
   getOwnerApiKey,
   setOwnerApiKey,
   isForced,
+  flushRuntime,
 } = require('./lib/configStore');
 const {
   listLinkableCapabilities,
@@ -35,6 +37,7 @@ module.exports = class PresenceFusionApp extends Homey.App {
 
   async onUninit() {
     if (this.engine) await this.engine.stop();
+    await flushRuntime(this.homey).catch((err) => this.error('flush runtime failed', err));
   }
 
   getApi() {
@@ -146,13 +149,24 @@ module.exports = class PresenceFusionApp extends Homey.App {
     let probe;
     try {
       // Resolve a user via app session — API key only needs Presence, not Users.
-      const users = await this._api.users.getUsers() || {};
-      const first = Object.values(users).find((u) => u && u.id);
-      if (!first) throw new Error('No Homey users found to verify the API key');
+      // The probe re-writes a user's *current* presence (no-op for Flows),
+      // so only use a user whose present state is actually known.
+      const users = Object.values(await this._api.users.getUsers() || {}).filter((u) => u && u.id);
+      if (!users.length) throw new Error('No Homey users found to verify the API key');
+      let target = null;
+      for (const u of users) {
+        const current = typeof u.present === 'boolean'
+          ? u.present
+          : await this.engine._getNativePresent(u.id);
+        if (typeof current === 'boolean') {
+          target = { id: u.id, present: current };
+          break;
+        }
+      }
+      if (!target) throw new Error('Cannot read current presence to verify the API key safely');
 
       probe = await HomeyAPI.createLocalAPI({ address, token: trimmed });
-      const current = typeof first.present === 'boolean' ? first.present : true;
-      await probe.presence.setPresent({ id: first.id, value: current });
+      await probe.presence.setPresent({ id: target.id, value: target.present });
     } catch (err) {
       const msg = this._formatApiError(err);
       this.error('API key verification failed:', msg);
@@ -284,7 +298,7 @@ module.exports = class PresenceFusionApp extends Homey.App {
     }
 
     const linkedCount = Object.keys((getConfig(this.homey).users[userId].linkedDevices) || {}).length;
-    let quorumN = Number.isFinite(quorum) ? quorum : 2;
+    const quorumN = Number.isFinite(quorum) ? quorum : DEFAULTS.quorumN;
     if (mode === 'quorum') {
       if (linkedCount < 1) {
         throw new Error('Link at least one source before using quorum');

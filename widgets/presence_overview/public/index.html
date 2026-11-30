@@ -298,7 +298,7 @@
             var label = String(link.label || link.deviceName || link.id || 'source').trim() || 'source';
             var st = (link.id && runtime[link.id]) || null;
             var state = (st && st.state) || 'unknown';
-            if (state !== 'home' && state !== 'away') state = 'unknown';
+            if (state !== 'home' && state !== 'away' && state !== 'unavailable') state = 'unknown';
             return { label: label, state: state };
           });
         }
@@ -306,7 +306,7 @@
           var st = runtime[key];
           var label = String((st && st.label) || key).trim() || key;
           var state = (st && st.state) || 'unknown';
-          if (state !== 'home' && state !== 'away') state = 'unknown';
+          if (state !== 'home' && state !== 'away' && state !== 'unavailable') state = 'unknown';
           return { label: label, state: state };
         });
       }
@@ -314,6 +314,7 @@
       function sourceStateLabel(state) {
         if (state === 'home') return t('widget.source_home', 'Detected');
         if (state === 'away') return t('widget.source_away', 'Not detected');
+        if (state === 'unavailable') return t('widget.source_unavailable', 'Offline');
         return '—';
       }
 
