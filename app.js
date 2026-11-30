@@ -3,6 +3,7 @@
 const Homey = require('homey');
 const { HomeyAPI } = require('homey-api');
 const PresenceEngine = require('./lib/presenceEngine');
+const { DEFAULTS } = require('./lib/fusion');
 const {
   getConfig,
   updateUserConfig,
@@ -284,7 +285,7 @@ module.exports = class PresenceFusionApp extends Homey.App {
     }
 
     const linkedCount = Object.keys((getConfig(this.homey).users[userId].linkedDevices) || {}).length;
-    let quorumN = Number.isFinite(quorum) ? quorum : 2;
+    const quorumN = Number.isFinite(quorum) ? quorum : DEFAULTS.quorumN;
     if (mode === 'quorum') {
       if (linkedCount < 1) {
         throw new Error('Link at least one source before using quorum');
